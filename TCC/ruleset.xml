@@ -20,6 +20,9 @@
 	<arg name="basepath" value="."/> <!-- Strip the file paths down to the relevant bit -->
 	<arg name="parallel" value="20"/> <!-- Enables parallel processing when available for faster results -->
 
+	<!-- Cache the results between runs. -->
+	<arg name="cache" value="./phpcs.cache"/>
+
 	<!-- Rules: Check PHP version compatibility - see
 		https://github.com/PHPCompatibility/PHPCompatibilityWP -->
 	<rule ref="PHPCompatibilityWP"/>
@@ -142,12 +145,12 @@
 	</rule>
 
 	<!-- Generic -->
-	<rule ref="Generic.Arrays.DisallowShortArraySyntax">
-		<severity>0</severity>
-	</rule>
-	<rule ref="Universal.Arrays.DisallowShortArraySyntax">
-		<severity>0</severity>
-	</rule>
+	<!-- Disallow long array syntax. -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+
+	<!-- Disallow Yoda conditions. -->
+	<rule ref="Generic.ControlStructures.DisallowYodaConditions"/>
+
 	<rule ref="Generic.Metrics.CyclomaticComplexity">
 		<properties>
 			<property name="absoluteComplexity" value="50"/>
