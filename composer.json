@@ -11,5 +11,8 @@
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true
 		}
+	},
+	"require-dev": {
+		"automattic/phpcs-neutron-standard": "^1.7"
 	}
 }

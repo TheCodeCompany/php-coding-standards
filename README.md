@@ -12,11 +12,14 @@ composer require thecodeco/coding-standards
 
 This will install the latest compatible version of PHPCS, WPCS, and VIPCS to your vendor directory in order to run sniffs locally.
 
-You can also manually add this to your project's composer.json file as part of the `require` property:
+You can also manually add this to your project's composer.json file as part of the `require` and `repositories` property:
 
 ```
+"repositories": [
+    { "name": "thecodeco/coding-standards", "type": "git", "url": "https://bitbucket.org/thecodeco/coding-standards/" }
+],
 "require": {
-    "thecodeco/coding-standards": "^1.0"
+    "thecodeco/coding-standards": "dev-main"
 }
 ```
 
@@ -79,12 +82,9 @@ Add the Composer repository to your project's `composer.json` file:
 
 ```json
 {
-    "repositories": {
-        "wpcs": {
-            "type": "vcs",
-            "url": "https://github.com/alleyinteractive/WordPress-Coding-Standards"
-        }
-    }
+    "repositories": [
+        { "name": "wp-coding-standards/wpcs", "type": "vcs", "url": "https://github.com/alleyinteractive/WordPress-Coding-Standards" }
+	]
 }
 ```
 
@@ -95,7 +95,7 @@ Add the following to your `composer.json` file `autoload-dev` section:
 ```json
 {
     "require-dev": {
-        "thecodeco/coding-standards": "^1.0",
+        "thecodeco/coding-standards": "dev-main",
         "wp-coding-standards/wpcs": "dev-php-8-1 as 2.3.x-dev"
     },
 }
