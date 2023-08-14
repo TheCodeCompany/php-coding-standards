@@ -1,17 +1,108 @@
 # The Code Company Coding Standards [DRAFT]
 
-PHP 7.4+ coding standards for our WordPress projects.
+This is the PHPCS ruleset for [The Code Company](https://thecode.co).
 
-Coming soon...
+## Installation
 
-Enterprise Coding standards to reference for inspiration:
+To use this standard in a project, declare it as a dependency.
 
-- 10up: [https://github.com/10up/phpcs-composer](https://github.com/10up/phpcs-composer)
+```
+composer require thecodeco/coding-standards
+```
 
-- Automattic VIP: [https://github.com/Automattic/VIP-Coding-Standards](https://github.com/Automattic/VIP-Coding-Standards)
+This will install the latest compatible version of PHPCS, WPCS, and VIPCS to your vendor directory in order to run sniffs locally.
 
-- Big Bite: [https://github.com/bigbite/phpcs-config](https://github.com/bigbite/phpcs-config)
+You can also manually add this to your project's composer.json file as part of the `require` property:
 
-- Human Made: [https://github.com/humanmade/coding-standards](https://github.com/humanmade/coding-standards)
+```
+"require": {
+    "thecodeco/coding-standards": "^1.0"
+}
+```
 
-- Inpsyde: [https://github.com/inpsyde/php-coding-standards](https://github.com/inpsyde/php-coding-standards)
+## Using PHPCS
+
+To use this standard with `phpcs` directly from your command line, use the command:
+
+```
+vendor/bin/phpcs --standard=TCC .
+```
+
+Alternatively, you can set this as a composer script, which will automatically reference the correct version of `phpcs` and the dependent standards.
+
+```
+"scripts": {
+    "phpcs" : "phpcs --standard=TCC ."
+}
+```
+
+Then use the following command:
+
+```
+composer run phpcs
+```
+
+You can also pass arguments to the composer phpcs script, following a `--` operator like this:
+
+```
+composer run phpcs -- --report=summary
+```
+
+## Extending the ruleset
+
+You can create a custom ruleset for your project that extends or customizes these rules by creating your own  `phpcs.xml` or `phpcs.xml.dist` file in your project, which references these rules, like this:
+
+```xml
+<?xml version="1.0"?>
+<ruleset>
+  <description>Example project ruleset</description>
+
+  <!-- Include TCC Rules -->
+  <rule ref="TCC" />
+
+  <!-- Project customizations go here -->
+</ruleset>
+```
+
+## Using Coding Standards on PHP 8.1
+
+If you plan on using this ruleset on PHP 8.1, you will need to make some
+modifications to your Composer configuration. For some context, the current
+version of this ruleset requires `wp-coding-standards/wpcs` 2.3. This package is
+not compatible with PHP 8.1 and runs into some issues when being used. Until
+`wp-coding-standards/wpcs` 3.0 is released we can use a forked version of the
+package that is compatible with PHP 8.1.
+
+### 1. Add the Repository
+
+Add the Composer repository to your project's `composer.json` file:
+
+```json
+{
+    "repositories": {
+        "wpcs": {
+            "type": "vcs",
+            "url": "https://github.com/alleyinteractive/WordPress-Coding-Standards"
+        }
+    }
+}
+```
+
+### 2. Switch to the Forked Version
+
+Add the following to your `composer.json` file `autoload-dev` section:
+
+```json
+{
+    "require-dev": {
+        "thecodeco/coding-standards": "^1.0",
+        "wp-coding-standards/wpcs": "dev-php-8-1 as 2.3.x-dev"
+    },
+}
+```
+
+### 3. Run `composer update`
+
+If you run into any problems, please open an issue. After
+`wp-coding-standards/wpcs` 3.0 is released we will remove the above fork from
+our projects and rely on the official release.
