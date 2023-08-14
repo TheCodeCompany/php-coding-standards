@@ -5,14 +5,12 @@
 	"license": "MIT",
 	"require": {
 		"automattic/vipwpcs": "^2.3.3",
-		"phpcompatibility/phpcompatibility-wp": "^2.1.4"
+		"phpcompatibility/phpcompatibility-wp": "^2.1.4",
+		"automattic/phpcs-neutron-standard": "^1.7"
 	},
 	"config": {
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true
 		}
-	},
-	"require-dev": {
-		"automattic/phpcs-neutron-standard": "^1.7"
 	}
 }
