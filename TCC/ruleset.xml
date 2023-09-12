@@ -26,9 +26,17 @@
 	<!-- Use the WordPress ruleset, with some customizations. -->
 	<rule ref="WordPress">
 		<!-- Allow short array syntax. -->
-		<exclude name="Generic.Arrays.DisallowShortArraySyntax.Found" />
+		<exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+
 		<!-- Allow short ternary expressions -->
-		<exclude name="Universal.Operators.DisallowShortTernary" />
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+
+		<!-- Allow our file naming conventions -->
+		<exclude name="WordPress.Files.FileName"/>
+
+		<!-- Allow inline comments to end without full-stop -->
+		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
 	</rule>
 
 	<!-- Use the VIP Go ruleset. -->
@@ -42,9 +50,6 @@
 	<config name="testVersion" value="8.0-"/>
 
 	<!-- Generic -->
-	<!-- We prefer short array syntax. -->
-	<rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
-
 	<rule ref="Generic.Metrics.CyclomaticComplexity">
 		<properties>
 			<property name="absoluteComplexity" value="50"/>
