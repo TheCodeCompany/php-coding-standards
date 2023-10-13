@@ -39,9 +39,6 @@
 		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
 	</rule>
 
-	<!-- Use the VIP Go ruleset. -->
-	<rule ref="WordPress-VIP-Go" />
-
 	<!-- Check for PHP cross-version compatibility. -->
 	<!--
 	For more information, also see:
