@@ -89,3 +89,20 @@ You can also customise the rule to exclude elements if they aren't applicable to
 	<exclude name="Generic.Metrics.CyclomaticComplexity" />
 </rule>
 ```
+
+### WordPress VIP
+
+As not all sites require the WordPress VIP ruleset, it is not included by default.
+
+To add it, first, require it as a composer dependency:
+
+```bash
+composer require --dev automattic/vipwpcs
+```
+
+Next, add the ruleset to your project's custom `phpcs.xml` file:
+
+```xml
+  <!-- Include WordPress VIP Ruleset -->
+  <rule ref="WordPress-VIP-Go" />
+```
