@@ -4,10 +4,9 @@
 	"type": "phpcodesniffer-standard",
 	"license": "MIT",
 	"require": {
-		"automattic/vipwpcs": "*",
 		"dealerdirect/phpcodesniffer-composer-installer": "*",
 		"phpcompatibility/phpcompatibility-wp": "*",
-		"squizlabs/php_codesniffer" : "*",
+		"squizlabs/php_codesniffer": "*",
 		"wp-coding-standards/wpcs": "^3"
 	},
 	"prefer-stable": true,
@@ -23,6 +22,7 @@
 		],
 		"post-install-cmd": "@config-cs",
 		"post-update-cmd": "@config-cs",
-		"lint": "\"vendor/bin/phpcs\" . "
+		"lint": "\"vendor/bin/phpcs\" . ",
+		"phpcs": "\"vendor/bin/phpcs\" --standard=TCC ."
 	}
 }
