@@ -22,7 +22,7 @@ You will need to manually add this to your project's composer.json file as part 
 Once provided, you can configure your composer installation to use the authentication for BitBucket private repos.
 
 ```bash
-php composer.phar config [--global] bitbucket-oauth.bitbucket.org CLIENT_ID CLIENT_SECRET
+composer config [--global] bitbucket-oauth.bitbucket.org CLIENT_ID CLIENT_SECRET
 ```
 
 ## Using PHPCS
@@ -31,6 +31,9 @@ To use this standard with `phpcs` directly from your command line, use the comma
 
 ```bash
 vendor/bin/phpcs --standard=TCC .
+
+# or if you have a custom phpcs.xml in your project...
+vendor/bin/phpcs --standard=phpcs.xml .
 ```
 
 Alternatively, you can set this as a composer script, which will automatically reference the correct version of `phpcs` and the dependent standards.
@@ -65,17 +68,14 @@ You can create a custom ruleset for your project that extends or customizes thes
   <!-- Files or directories to check -->
   <file>.</file>
 
-  <!-- Path to strip from the front of file paths inside reports (displays shorter paths) -->
-  <arg name="basepath" value="." />
-
   <!-- Set a minimum PHP version for PHPCompatibility -->
   <config name="testVersion" value="8.1-" />
 
   <!-- Include TCC Rules -->
-  <rule ref="vendor/thecodeco/coding-standards" />
+  <rule ref="TCC" />
 
   <!-- Include WordPress VIP Ruleset -->
-  <rule ref="WordPress-VIP" />
+  <rule ref="WordPress-VIP-Go" />
 </ruleset>
 ```
 
@@ -84,7 +84,7 @@ You can create a custom ruleset for your project that extends or customizes thes
 You can also customise the rule to exclude elements if they aren't applicable to the project:
 
 ```xml
-<rule ref="vendor/thecodeco/coding-standards">
+<rule ref="TCC">
 	<!-- Disable cyclomatic complexity checks -->
 	<exclude name="Generic.Metrics.CyclomaticComplexity" />
 </rule>
@@ -94,13 +94,7 @@ You can also customise the rule to exclude elements if they aren't applicable to
 
 As not all sites require the WordPress VIP ruleset, it is included by default, but has been modified for use cross-projects.
 
-To include the entire ruleset on a VIP project, first, require it as a composer dependency:
-
-```bash
-composer require --dev automattic/vipwpcs
-```
-
-Next, add the ruleset to your project's custom `phpcs.xml` file:
+To include the entire ruleset on a VIP project, simply add the ruleset to your project's custom `phpcs.xml` file, AFTER the TCC rulset:
 
 ```xml
   <!-- Include WordPress VIP Ruleset -->
