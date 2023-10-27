@@ -82,7 +82,30 @@
 		<type>error</type>
 	</rule>
 
-	<!-- Include WordPress VIP Coding Standards, with some exclusions and customisations. -->
+	!-- Include WordPress VIP Coding Standards, with some exclusions and customisations. -->
+	<rule ref="WordPress-VIP-Go">
+		<!-- Exclude VIP-specific filesystem sniffs by default. -->
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_flock"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputs"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fwrite"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_ftruncate"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_is_writable"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_is_writeable"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_link"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_rename"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_symlink"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_fopen"/>
+	</rule>
+
 	<!-- VIP Uncached warnings -->
 	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.attachment_url_to_postid_attachment_url_to_postid">
 		<type>warning</type>
@@ -102,9 +125,6 @@
 		<message>%s() is uncached, please consider adding caching.</message>
 	</rule>
 
-	<!-- Allow VIP-specific restricted variables. -->
-	<exclude name="WordPressVIPMinimum.Variables.RestrictedVariables"/>>
-
 	<!-- Update warnings about fetching remove data without wpcom_vip_file_get_contents(). -->
 	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown">
 		<message>%s() is uncached. If the function is being used to fetch a remote file (e.g. a URL starting with https://), please consider adding caching to improve performance.</message>
@@ -113,6 +133,17 @@
 	<!-- Consider creating a combined index on meta_key, meta_value-->
 	<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_meta_key">
 		<severity>3</severity>
+	</rule>
+
+	<!-- VIP recommends other functions -->
+	<rule ref="WordPress.WP.AlternativeFunctions.curl_curl_init">
+		<message>Using cURL functions directly is highly discouraged. Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.curl_curl_close">
+		<message>Using cURL functions directly is highly discouraged. Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions.curl_curl_getinfo">
+		<message>Using cURL functions directly is highly discouraged . Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
 	</rule>
 
 </ruleset>
