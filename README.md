@@ -92,9 +92,9 @@ You can also customise the rule to exclude elements if they aren't applicable to
 
 ### WordPress VIP
 
-As not all sites require the WordPress VIP ruleset, it is not included by default.
+As not all sites require the WordPress VIP ruleset, it is included by default, but has been modified for use cross-projects.
 
-To add it, first, require it as a composer dependency:
+To include the entire ruleset on a VIP project, first, require it as a composer dependency:
 
 ```bash
 composer require --dev automattic/vipwpcs

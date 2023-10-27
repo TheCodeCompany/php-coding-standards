@@ -82,4 +82,61 @@
 		<type>error</type>
 	</rule>
 
+	<!-- Include WordPress VIP Coding Standards, with some exclusions and customisations. -->
+	<rule ref="WordPress-VIP-Go">
+		<!-- Exclude VIP-specific filesystem sniffs. -->
+		<!-- TODO: allow these rules but with updated messaging -->
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_flock"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputs"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fwrite"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_ftruncate"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_is_writable"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_is_writeable"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_link"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_rename"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_symlink"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_fopen"/>
+
+		<!-- VIP Uncached warnings -->
+		<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.attachment_url_to_postid_attachment_url_to_postid">
+			<type>warning</type>
+			<message>%s() is uncached, please consider adding caching.</message>
+		</rule>
+		<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.get_page_by_title_get_page_by_title">
+			<type>warning</type>
+			<message>%s() is uncached, please consider adding caching.</message>
+		</rule>
+		<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_children">
+			<type>warning</type>
+			<severity>3</severity>
+			<message>%s() is uncached and performs a no limit query. Please use get_posts or WP_Query instead. Please see: https://docs.wpvip.com/technical-references/caching/uncached-functions/</message>
+		</rule>
+		<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.url_to_postid_url_to_postid">
+			<type>warning</type>
+			<message>%s() is uncached, please consider adding caching.</message>
+		</rule>
+
+		<!-- Allow VIP-specific restricted variables. -->
+		<exclude name="WordPressVIPMinimum.Variables.RestrictedVariables"/>>
+
+		<!-- Update warnings about fetching remove data without wpcom_vip_file_get_contents(). -->
+		<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown">
+			<message>%s() is uncached. If the function is being used to fetch a remote file (e.g. a URL starting with https://), please consider adding caching to improve performance.</message>
+		</rule>
+
+		<!-- Consider creating a combined index on meta_key, meta_value-->
+		<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_meta_key">
+			<severity>3</severity>
+		</rule>
+	</rule>
+
 </ruleset>
