@@ -1,4 +1,4 @@
-# The Code Company Coding Standards [DRAFT]
+# The Code Company Coding Standards
 
 This is the PHPCS ruleset for [The Code Company](https://thecode.co).
 
@@ -40,7 +40,7 @@ Alternatively, you can set this as a composer script, which will automatically r
 
 ```json
 "scripts": {
-    "phpcs" : "phpcs --standard=TCC ."
+    "phpcs" : "vendor/bin/phpcs --standard=phpcs.xml ."
 }
 ```
 
@@ -94,7 +94,7 @@ You can also customise the rule to exclude elements if they aren't applicable to
 
 As not all sites require the WordPress VIP ruleset, it is included by default, but has been modified for use cross-projects.
 
-To include the entire ruleset on a VIP project, simply add the ruleset to your project's custom `phpcs.xml` file, AFTER the TCC rulset:
+To include the entire ruleset on a VIP project, simply add the ruleset to your project's custom `phpcs.xml` file, AFTER the TCC ruleset:
 
 ```xml
   <!-- Include WordPress VIP Ruleset -->
