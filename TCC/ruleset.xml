@@ -127,6 +127,7 @@
 
 	<!-- Update warnings about fetching remove data without wpcom_vip_file_get_contents(). -->
 	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown">
+		<type>error</type>
 		<message>%s() is uncached. If the function is being used to fetch a remote file (e.g. SVG file contents, or a URL starting with https://), please consider adding caching to improve performance.</message>
 	</rule>
 
