@@ -82,7 +82,7 @@
 		<type>error</type>
 	</rule>
 
-	!-- Include WordPress VIP Coding Standards, with some exclusions and customisations. -->
+	<!-- Include WordPress VIP Coding Standards, with some exclusions and customisations. -->
 	<rule ref="WordPress-VIP-Go">
 		<!-- Exclude VIP-specific filesystem sniffs by default. -->
 		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents"/>
