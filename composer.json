@@ -2,13 +2,26 @@
 	"name": "thecodeco/coding-standards",
 	"description": "The Code Co. PHPCS Coding Standards",
 	"type": "phpcodesniffer-standard",
+	"authors": [
+		{
+			"name": "The Code Company",
+			"email": "team@thecode.co"
+		}
+	],
+	"homepage": "https://github.com/thecodeco/php-coding-standards",
+	"keywords": [
+		"phpcs",
+		"standards",
+		"wordpress"
+	],
+	"version": "1.0.1",
 	"license": "MIT",
 	"require": {
 		"dealerdirect/phpcodesniffer-composer-installer": "*",
 		"phpcompatibility/phpcompatibility-wp": "*",
 		"squizlabs/php_codesniffer": "*",
-		"wp-coding-standards/wpcs": "^3",
-		"automattic/vipwpcs": "^3.0"
+		"wp-coding-standards/wpcs": "^3.2",
+		"automattic/vipwpcs": "^3"
 	},
 	"prefer-stable": true,
 	"config": {
