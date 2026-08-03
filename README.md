@@ -6,23 +6,10 @@ This is the PHPCS ruleset for [The Code Company](https://thecode.co).
 
 To use this standard in a project, declare it as a dependency.
 
-You will need to manually add this to your project's composer.json file as part of the `require` and `repositories` property:
-
 ```json
-"repositories": [
-    { "name": "thecodeco/coding-standards", "type": "git", "url": "https://bitbucket.org/thecodeco/coding-standards/" }
-],
 "require": {
-    "thecodeco/coding-standards": "dev-main"
+    "thecodeco/php-coding-standards": "dev-main"
 }
-```
-
-**NOTE**: If you run into authentication issues, such as composer requesting credentials, please reach out to request OAuth Credentials and they can be provided.
-
-Once provided, you can configure your composer installation to use the authentication for BitBucket private repos.
-
-```bash
-composer config [--global] bitbucket-oauth.bitbucket.org CLIENT_ID CLIENT_SECRET
 ```
 
 ## Using PHPCS
@@ -69,7 +56,7 @@ You can create a custom ruleset for your project that extends or customizes thes
   <file>.</file>
 
   <!-- Set a minimum PHP version for PHPCompatibility -->
-  <config name="testVersion" value="8.1-" />
+  <config name="testVersion" value="8.3-" />
 
   <!-- Include TCC Rules -->
   <rule ref="TCC" />
@@ -78,6 +65,8 @@ You can create a custom ruleset for your project that extends or customizes thes
   <rule ref="WordPress-VIP-Go" />
 </ruleset>
 ```
+
+All projects created from our base template will include the TCC ruleset by default, but you can add additional rules to your project's ruleset as needed.
 
 ### Customising/Disabling Checks
 
@@ -88,6 +77,12 @@ You can also customise the rule to exclude elements if they aren't applicable to
 	<!-- Disable cyclomatic complexity checks -->
 	<exclude name="Generic.Metrics.CyclomaticComplexity" />
 </rule>
+```
+
+Or you can disable a specific warning or error inline using the `phpcs:ignore` annotation:
+
+```php
+$some_variable = null; // phpcs:ignore
 ```
 
 ### WordPress VIP

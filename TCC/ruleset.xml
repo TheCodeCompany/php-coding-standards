@@ -1,13 +1,16 @@
 <?xml version="1.0"?>
 <ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="TCC" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/squizlabs/PHP_CodeSniffer/master/phpcs.xsd">
 
-<description>PHP 8.0+ coding standards for TCC WordPress projects.</description>
+<description>PHP coding standards for TCC WordPress projects.</description>
 
 	<!-- Ignoring Files and Folders:
 		https://github.com/squizlabs/PHP_CodeSniffer/wiki/Advanced-Usage#ignoring-files-and-folders -->
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/languages/*</exclude-pattern>
+	<exclude-pattern>*/plugins/*</exclude-pattern>
+	<exclude-pattern>*/vip-config/*</exclude-pattern>
+	<exclude-pattern>*/kinsta-mu-plugins/*</exclude-pattern>
 
 	<exclude-pattern>*\.(css|js)</exclude-pattern>
 
@@ -44,7 +47,7 @@
 	https://github.com/PHPCompatibility/PHPCompatibilityWP
 	https://github.com/PHPCompatibility/PHPCompatibility
 	-->
-	<config name="testVersion" value="8.0-"/>
+	<config name="testVersion" value="8.2-"/>
 	<rule ref="PHPCompatibilityWP">
 		<include-pattern>*\.php</include-pattern>
 	</rule>
