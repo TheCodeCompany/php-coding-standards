@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="TCC test VIP project">
+	<description>Example VIP project ruleset, matching the README.</description>
+
+	<rule ref="TCC"/>
+	<rule ref="WordPress-VIP-Go"/>
+	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.directory_mkdir">
+		<severity>5</severity>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir">
+		<severity>5</severity>
+	</rule>
+</ruleset>

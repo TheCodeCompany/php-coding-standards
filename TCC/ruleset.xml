@@ -1,53 +1,62 @@
 <?xml version="1.0"?>
-<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="TCC" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/squizlabs/PHP_CodeSniffer/master/phpcs.xsd">
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="TCC" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/PHPCSStandards/PHP_CodeSniffer/master/phpcs.xsd">
 
-<description>PHP coding standards for TCC WordPress projects.</description>
+	<description>PHP coding standards for TCC WordPress projects.</description>
 
-	<!-- Ignoring Files and Folders:
-		https://github.com/squizlabs/PHP_CodeSniffer/wiki/Advanced-Usage#ignoring-files-and-folders -->
+	<!--
+	Ignoring files and folders:
+	https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Advanced-Usage#ignoring-files-and-folders
+
+	Only paths that never contain first-party PHP are excluded here. Exclude patterns
+	set in this ruleset cannot be removed by a project ruleset, so project-specific
+	exclusions (third-party plugins, platform config, etc.) belong in each project's
+	own phpcs.xml.dist. See the README for an example.
+	-->
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/languages/*</exclude-pattern>
-	<exclude-pattern>*/plugins/*</exclude-pattern>
-	<exclude-pattern>*/vip-config/*</exclude-pattern>
 	<exclude-pattern>*/kinsta-mu-plugins/*</exclude-pattern>
-
 	<exclude-pattern>*\.(css|js)</exclude-pattern>
 
-	<!-- For CI, don't fail on warnings -->
+	<!--
+	Runtime settings are deliberately kept to a minimum. Any <config> value set in this
+	ruleset overrides the same value in a project's ruleset, so values projects need to
+	choose (e.g. testVersion) are left to them. A <config> value can only be overridden
+	with runtime-set on the command line. <arg> values set here can be overridden by a
+	project ruleset or on the command line.
+	-->
+
+	<!--
+	Don't fail on warnings. To make warnings fail a run, set ignore_warnings_on_exit
+	to 0 with runtime-set on the command line. See the README.
+	-->
 	<config name="ignore_warnings_on_exit" value="1"/>
 
-	<!-- How to scan -->
-	<arg value="sp"/> <!-- Show sniff and progress -->
-	<arg name="colors"/> <!-- Show results with colors. Disable if working on Windows -->
-	<arg name="parallel" value="20"/> <!-- Enables parallel processing when available for faster results -->
+	<arg value="sp"/> <!-- Show sniff codes and progress. -->
+	<arg name="parallel" value="20"/> <!-- Enables parallel processing when available for faster results. -->
 
-	<!-- Cache the results between runs. -->
-	<arg name="cache" value="./phpcs.cache"/>
-
-	<!-- Use the WordPress ruleset, with some customizations. -->
+	<!-- Use the WordPress ruleset, with some customisations. -->
 	<rule ref="WordPress">
 		<!-- Allow short array syntax. -->
 		<exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
 		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
 
-		<!-- Allow short ternary expressions -->
+		<!-- Allow short ternary expressions. -->
 		<exclude name="Universal.Operators.DisallowShortTernary"/>
 
-		<!-- Allow our file naming conventions -->
+		<!-- Allow our file naming conventions. -->
 		<exclude name="WordPress.Files.FileName"/>
 
-		<!-- Allow inline comments to end without full-stop -->
+		<!-- Allow inline comments to end without a full stop. -->
 		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
 	</rule>
 
-	<!-- Check for PHP cross-version compatibility. -->
 	<!--
-	For more information, also see:
+	Check for PHP cross-version compatibility. The testVersion must be set by each
+	project, see the README.
 	https://github.com/PHPCompatibility/PHPCompatibilityWP
 	https://github.com/PHPCompatibility/PHPCompatibility
 	-->
-	<config name="testVersion" value="8.2-"/>
 	<rule ref="PHPCompatibilityWP">
 		<include-pattern>*\.php</include-pattern>
 	</rule>
@@ -80,7 +89,7 @@
 		<type>error</type>
 	</rule>
 
-	<!-- Increase severity of debug code -->
+	<!-- Increase severity of debug code. -->
 	<rule ref="WordPress.PHP.DevelopmentFunctions">
 		<type>error</type>
 	</rule>
@@ -102,44 +111,41 @@
 		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam"/>
 		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
 		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink"/>
-		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
-		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
-		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
-		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.directory_mkdir"/>
+		<exclude name="WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir"/>
 		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_fopen"/>
 	</rule>
 
-	<!-- VIP Uncached warnings -->
+	<!-- VIP uncached warnings. -->
 	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.attachment_url_to_postid_attachment_url_to_postid">
-		<type>warning</type>
-		<message>%s() is uncached, please consider adding caching.</message>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.get_page_by_title_get_page_by_title">
 		<type>warning</type>
 		<message>%s() is uncached, please consider adding caching.</message>
 	</rule>
 	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_children">
 		<type>warning</type>
-		<severity>3</severity>
-		<message>%s() is uncached and performs a no limit query. Please use get_posts or WP_Query instead. Please see: https://docs.wpvip.com/technical-references/caching/uncached-functions/</message>
+		<!-- WordPress-VIP-Go sets this to severity 3, which PHPCS hides by default. -->
+		<severity>5</severity>
+		<message>%s() is uncached and performs a no limit query. Please use WP_Query with an explicit posts_per_page instead. Please see: https://docs.wpvip.com/technical-references/caching/uncached-functions/</message>
 	</rule>
 	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions.url_to_postid_url_to_postid">
 		<type>warning</type>
 		<message>%s() is uncached, please consider adding caching.</message>
 	</rule>
 
-	<!-- Update warnings about fetching remove data without wpcom_vip_file_get_contents(). -->
-	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown">
-		<type>error</type>
-		<message>%s() is uncached. If the function is being used to fetch a remote file (e.g. SVG file contents, or a URL starting with https://), please consider adding caching to improve performance.</message>
-	</rule>
-
-	<!-- Consider creating a combined index on meta_key, meta_value-->
+	<!--
+	WordPress-VIP-Go silences this (severity 0) because VIP has a combined index on
+	meta_key, meta_value. Most other hosts do not, so report it at the default severity.
+	-->
 	<rule ref="WordPress.DB.SlowDBQuery.slow_db_query_meta_key">
-		<severity>3</severity>
+		<severity>5</severity>
 	</rule>
 
-	<!-- VIP recommends other functions -->
+	<!-- Fetching a known remote URL with file_get_contents() is an error. Use wp_remote_get() or a VIP helper instead. -->
+	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsRemoteFile">
+		<type>error</type>
+	</rule>
+
+	<!-- VIP recommends other functions. -->
 	<rule ref="WordPress.WP.AlternativeFunctions.curl_curl_init">
 		<message>Using cURL functions directly is highly discouraged. Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
 	</rule>
@@ -147,7 +153,7 @@
 		<message>Using cURL functions directly is highly discouraged. Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
 	</rule>
 	<rule ref="WordPress.WP.AlternativeFunctions.curl_curl_getinfo">
-		<message>Using cURL functions directly is highly discouraged . Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
+		<message>Using cURL functions directly is highly discouraged. Please see: https://docs.wpvip.com/technical-references/code-quality-and-best-practices/retrieving-remote-data/.</message>
 	</rule>
 
 </ruleset>

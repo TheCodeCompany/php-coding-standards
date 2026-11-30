@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<ruleset name="TCC test project">
+	<description>Example project ruleset used to check that a project testVersion is honoured.</description>
+
+	<config name="testVersion" value="7.3-"/>
+
+	<rule ref="TCC"/>
+</ruleset>
