@@ -14,7 +14,7 @@ Composer will ask you to allow the `dealerdirect/phpcodesniffer-composer-install
 
 ## Project ruleset
 
-Each project needs its own `phpcs.xml.dist` that includes `TCC` and sets the values below. TCC doesn't set them, because a `<config>` value set in an included ruleset overrides the same value in your project's ruleset.
+Each project needs its own `phpcs.xml.dist` that includes `TCC` and sets the values below. TCC doesn't set them, because a `<config>` value set in an included ruleset overrides the same value in your project's ruleset, and these differ between projects.
 
 ```xml
 <?xml version="1.0"?>
@@ -54,12 +54,14 @@ Scope each project with `<file>` entries for its first-party code, as in the exa
 
 ### Warnings
 
-Both errors and warnings fail a run (non-zero exit code). Several security checks report as warnings, such as `WordPress.Security.NonceVerification.Recommended` and `WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize`, so we recommend keeping this behaviour in CI.
+Warnings don't fail a run: PHPCS exits with 0 when it finds only warnings. Errors still fail.
 
-To let a project pass with warnings, add this to its ruleset:
+Some security checks report as warnings, such as `WordPress.Security.NonceVerification.Recommended` and `WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize`, so review warnings rather than ignoring them.
 
-```xml
-<config name="ignore_warnings_on_exit" value="1"/>
+TCC sets this with `<config>`, and that overrides the same setting in a project ruleset. To make warnings fail a run, set it on the command line instead:
+
+```bash
+vendor/bin/phpcs --runtime-set ignore_warnings_on_exit 0
 ```
 
 ### PHP compatibility

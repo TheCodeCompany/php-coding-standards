@@ -20,10 +20,18 @@
 
 	<!--
 	Runtime settings are deliberately kept to a minimum. Any <config> value set in this
-	ruleset (e.g. testVersion, ignore_warnings_on_exit) overrides the same value in a
-	project's ruleset, so projects set those themselves. <arg> values set here can be
-	overridden by a project ruleset or on the command line.
+	ruleset overrides the same value in a project's ruleset, so values projects need to
+	choose (e.g. testVersion) are left to them. A <config> value can only be overridden
+	with runtime-set on the command line. <arg> values set here can be overridden by a
+	project ruleset or on the command line.
 	-->
+
+	<!--
+	Don't fail on warnings. To make warnings fail a run, set ignore_warnings_on_exit
+	to 0 with runtime-set on the command line. See the README.
+	-->
+	<config name="ignore_warnings_on_exit" value="1"/>
+
 	<arg value="sp"/> <!-- Show sniff codes and progress. -->
 	<arg name="parallel" value="20"/> <!-- Enables parallel processing when available for faster results. -->
 

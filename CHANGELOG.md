@@ -7,7 +7,6 @@ All notable changes to this project are documented in this file. The format is b
 ### Breaking changes
 
 - `wp-content/plugins` and `vip-config` are no longer excluded. Custom plugins and VIP config are now scanned. Projects should list their first-party code with `<file>` entries, or exclude third-party plugins in their own ruleset.
-- Warnings now fail a run (non-zero exit code). Projects can opt out with `<config name="ignore_warnings_on_exit" value="1"/>`.
 - `testVersion` is no longer set by TCC. Each project must set it in its own ruleset. Previously a project's value was silently overridden with `8.2-`.
 - `WordPress.DB.SlowDBQuery.slow_db_query_meta_key` and `get_children()` warnings now report at the default severity. They were previously hidden.
 - `file_get_contents()` on a known remote URL is now an error. When the sniff can't tell whether the target is local or remote, it now reports a warning (previously an error).
@@ -20,6 +19,7 @@ All notable changes to this project are documented in this file. The format is b
 - Removed forced coloured output.
 - Removed a rule for `get_page_by_title`, which doesn't exist in VIPCS 3. WPCS already flags the function as deprecated.
 - Removed duplicate exclusions.
+- Documented that warnings don't fail a run, and how to make them fail with `--runtime-set ignore_warnings_on_exit 0`.
 - Corrected the package name and install instructions in the README.
 
 ### Added

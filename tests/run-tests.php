@@ -24,6 +24,7 @@ if ( ! is_file( $tcc_phpcs ) ) {
 /*
  * Each case lists:
  * - standard: value passed to --standard.
+ * - args:     extra PHPCS arguments (optional).
  * - paths:    files or directories to scan, relative to the fixtures directory.
  * - present:  sniff codes that must be reported, mapped to the expected type (ERROR or WARNING).
  * - absent:   sniff codes that must not be reported.
@@ -40,17 +41,18 @@ $tcc_cases = [
 		'paths'    => [ 'vip-config/vip-config.php' ],
 		'present'  => [ 'WordPress.Security.EscapeOutput.OutputNotEscaped' => 'ERROR' ],
 	],
-	'Warnings fail by default'                       => [
+	'Warnings do not fail by default'                => [
 		'standard' => 'TCC',
 		'paths'    => [ 'src/warnings-only.php' ],
 		'present'  => [ 'WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize' => 'WARNING' ],
-		'exit'     => 1,
+		'exit'     => 0,
 	],
-	'Project ruleset can ignore warnings on exit'    => [
-		'standard' => 'project/phpcs.xml',
+	'Warnings fail with runtime-set'                 => [
+		'standard' => 'TCC',
+		'args'     => [ '--runtime-set', 'ignore_warnings_on_exit', '0' ],
 		'paths'    => [ 'src/warnings-only.php' ],
 		'present'  => [ 'WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize' => 'WARNING' ],
-		'exit'     => 0,
+		'exit'     => 1,
 	],
 	'Project ruleset testVersion is honoured'        => [
 		'standard' => 'project/phpcs.xml',
@@ -97,10 +99,11 @@ foreach ( $tcc_cases as $tcc_name => $tcc_case ) {
 	}
 
 	$tcc_command = sprintf(
-		'%s %s -q --no-cache --no-colors --report=json --standard=%s %s 2>&1',
+		'%s %s -q --no-cache --no-colors --report=json --standard=%s %s %s 2>&1',
 		escapeshellarg( PHP_BINARY ),
 		escapeshellarg( $tcc_phpcs ),
 		escapeshellarg( $tcc_standard ),
+		implode( ' ', array_map( 'escapeshellarg', $tcc_case['args'] ?? [] ) ),
 		implode( ' ', $tcc_paths )
 	);
 
