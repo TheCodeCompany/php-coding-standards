@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-11-30
 
 ### Breaking changes
 
@@ -37,3 +37,5 @@ All notable changes to this project are documented in this file. The format is b
 ## [1.0.1]
 
 - Updated to WPCS 3.2.0.
+
+[2.0.0]: https://github.com/TheCodeCompany/php-coding-standards/releases/tag/v2.0.0
